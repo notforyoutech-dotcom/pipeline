@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Review queue</title>
+<style>
+  :root{--bg:#0F1115;--card:#181B21;--fg:#F5F5F2;--mut:#8A8F98;--ok:#7CF2B6;--bad:#FF7A7A}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+  main{max-width:520px;margin:0 auto;padding:20px 16px 80px}
+  h1{font-size:20px;margin:0 0 4px}
+  .sub{color:var(--mut);font-size:14px;margin-bottom:16px}
+  .card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:18px}
+  .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:-4px -4px 10px;padding:4px}
+  .slides img{width:82%;flex:none;scroll-snap-align:center;border-radius:10px}
+  h2{font-size:17px;margin:4px 0}
+  .meta{color:var(--mut);font-size:13px;word-break:break-all}
+  textarea,input{width:100%;background:#0F1115;color:var(--fg);border:1px solid #2A2E36;border-radius:10px;padding:10px;font:inherit}
+  textarea{min-height:150px;margin:10px 0}
+  .flags{background:#2a1517;border:1px solid #5a2a2e;border-radius:10px;padding:8px 12px;margin:10px 0;font-size:14px}
+  .flags.none{background:#12261c;border-color:#245c3f;color:var(--ok)}
+  .row{display:flex;gap:10px}
+  button{flex:1;border:0;border-radius:12px;padding:14px;font:600 16px system-ui;cursor:pointer}
+  .a{background:var(--ok);color:#06210f}.r{background:#2A2E36;color:var(--fg)}
+  button:disabled{opacity:.4}
+  .empty{text-align:center;color:var(--mut);padding:48px 0}
+  label{display:block;margin:12px 0 4px;font-size:14px;color:var(--mut)}
+  a{color:var(--ok)}
+</style></head><body><main id="app"></main>
+<script>
+const LS = k => localStorage.getItem(k) || "";
+const api = (p, o={}) => fetch(`https://api.github.com/repos/${LS("owner")}/${LS("repo")}/contents/${p}`, {
+  ...o, headers: {Authorization:`Bearer ${LS("token")}`, Accept:"application/vnd.github+json", ...(o.headers||{})}
+});
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let queue = [], sha = "";
+
+function settings(msg="") {
+  app.innerHTML = `<h1>Setup</h1><p class="sub">${esc(msg) || "Saved on this device only."}</p>
+  <label>GitHub username</label><input id="o" value="${esc(LS("owner"))}" autocapitalize="off">
+  <label>Repository name</label><input id="r" value="${esc(LS("repo"))}" autocapitalize="off">
+  <label>Fine-grained token (Contents: read and write, this repo only)</label><input id="t" type="password" value="${esc(LS("token"))}">
+  <div class="row" style="margin-top:16px"><button class="a" id="save">Save</button></div>`;
+  document.getElementById("save").onclick = () => {
+    localStorage.setItem("owner", o.value.trim()); localStorage.setItem("repo", r.value.trim());
+    localStorage.setItem("token", t.value.trim()); load();
+  };
+}
+
+async function load() {
+  if (!LS("owner") || !LS("repo") || !LS("token")) return settings();
+  app.innerHTML = '<p class="sub">Loading...</p>';
+  const res = await api("docs/queue.json?ts=" + Date.now());
+  if (res.status === 404) { queue = []; sha = ""; return render(); }
+  if (!res.ok) return settings(`GitHub said ${res.status}. Check the details.`);
+  const j = await res.json();
+  sha = j.sha;
+  queue = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g,"")), c => c.charCodeAt(0))));
+  render();
+}
+
+function discl(cap) { const c = cap.toLowerCase(); return c.includes("#ad") && c.includes("affiliate"); }
+
+function render() {
+  const drafts = queue.filter(i => i.status === "draft");
+  const base = `../output/`;
+  app.innerHTML = `<h1>Review queue</h1>
+  <p class="sub">${drafts.length} to review. <a href="#" id="cfg">Setup</a></p>` +
+  (drafts.length ? drafts.map(i => {
+    const flags = (i.flags||[]).concat(discl(i.caption) ? [] : ["missing disclosure"]);
+    return `<div class="card" data-id="${esc(i.id)}">
+      <div class="slides">${i.images.map(n => `<img loading="lazy" src="${base}${esc(i.id)}/${esc(n)}">`).join("")}</div>
+      <h2>${esc(i.product_name)}  $${esc(i.price)}</h2>
+      <div class="meta">Price checked ${esc(i.price_checked)}<br><a href="${esc(i.affiliate_link)}" target="_blank" rel="noopener">${esc(i.affiliate_link)}</a></div>
+      <div class="flags ${flags.length ? "" : "none"}">${flags.length ? "Fix before approving: " + flags.map(esc).join("; ") : "All automatic checks passed"}</div>
+      <textarea>${esc(i.caption)}</textarea>
+      <div class="row"><button class="r">Reject</button><button class="a" ${flags.length ? "disabled" : ""}>Approve</button></div>
+    </div>`;
+  }).join("") : '<div class="empty">Nothing to review. Nice.</div>');
+  document.getElementById("cfg").onclick = e => { e.preventDefault(); settings(); };
+  app.querySelectorAll(".card").forEach(card => {
+    const id = card.dataset.id;
+    card.querySelector(".a").onclick = () => decide(id, "approved", card.querySelector("textarea").value, card);
+    card.querySelector(".r").onclick = () => decide(id, "rejected", null, card);
+  });
+}
+
+async function decide(id, status, caption, card) {
+  card.querySelectorAll("button").forEach(b => b.disabled = true);
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const item = queue.find(i => i.id === id);
+    item.status = status;
+    if (caption !== null) item.caption = caption;
+    let bin = ""; new TextEncoder().encode(JSON.stringify(queue, null, 2)).forEach(x => bin += String.fromCharCode(x));
+    const body = btoa(bin);
+    const res = await api("docs/queue.json", {method:"PUT", body: JSON.stringify({message:`review: ${status} ${id}`, content: body, sha})});
+    if (res.ok) { sha = (await res.json()).content.sha; return render(); }
+    if (res.status === 409 || res.status === 422) {   // queue changed under us: reload, reapply
+      const fresh = await api("docs/queue.json?ts=" + Date.now()).then(r => r.json());
+      sha = fresh.sha;
+      queue = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(fresh.content.replace(/\n/g,"")), c => c.charCodeAt(0))));
+      continue;
+    }
+    break;
+  }
+  alert("Could not save. Check your token and try again.");
+  load();
+}
+load();
+</script></body></html>

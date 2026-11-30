@@ -1,0 +1,32 @@
+niche: "tech gadgets and AI tools"
+brand_name: "Not For You Tech"
+posts_per_day: 2
+post_times_local: ["09:00", "18:00"]
+timezone: "America/Los_Angeles"
+
+# Affiliate programs. Add your real IDs after you are approved.
+affiliate:
+  amazon_tag: "REPLACE-20"        # Amazon Associates tracking ID
+  programs:                       # for non-Amazon links: {url} is replaced, {id} is your ID
+    generic:
+      template: "{url}?ref={id}"
+      id: "REPLACE"
+
+# Rules every draft must pass before it can be approved
+rules:
+  disclosure_phrases: ["#ad", "affiliate"]   # both must appear in caption
+  banned_words: ["best ever", "guaranteed", "cure", "miracle", "life-changing", "#1", "number one"]
+  max_hashtags: 5
+  max_caption_chars: 2200
+  max_price_age_hours: 48
+  min_slides: 4
+  max_slides: 8
+
+disclosure_line: "#ad | Affiliate links in bio. I may earn a commission at no cost to you."
+
+instagram:
+  api_version: "v21.0"
+  # GitHub Pages serves docs/
+  public_base_url: "https://notforyoutech-dotcom.github.io/pipeline/output"
+
+claude_model: "claude-sonnet-4-5"

@@ -1,0 +1,5 @@
+tech-affiliate-bot/
+tech-affiliate-bot.zip
+__pycache__/
+*.pyc
+.env

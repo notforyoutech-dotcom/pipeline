@@ -1,0 +1,29 @@
+name: publish-approved
+on:
+  schedule:
+    - cron: "0 17 * * *"     # 9am Pacific (winter)
+    - cron: "0 2 * * *"      # 6pm Pacific (winter)
+  workflow_dispatch:
+concurrency: queue
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      # Posts one approved item per run. Nothing approved means nothing posts.
+      - run: python run.py publish --live --limit 1
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      - name: Commit results
+        run: |
+          git config user.name "pipeline-bot"
+          git config user.email "pipeline-bot@users.noreply.github.com"
+          git add -A docs
+          git diff --cached --quiet || (git commit -m "publish: update queue and link page" && git pull --rebase && git push)
