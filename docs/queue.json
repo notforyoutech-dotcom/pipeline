@@ -206,5 +206,109 @@
       27
     ],
     "notified": true
+  },
+  {
+    "id": "20261130-charger-nano30-a74f",
+    "product_id": "charger-nano30",
+    "product_name": "Anker Nano 30W Charger",
+    "price": "12.99",
+    "price_checked": "2026-11-30T08:40:00",
+    "affiliate_link": "https://www.amazon.com/dp/B0B2MM1W65?tag=REPLACE-20",
+    "slides": [
+      {
+        "title": "Anker Nano 30W Charger",
+        "body": "Worth it or skip? Price checked at $12.99."
+      },
+      {
+        "title": "What you get",
+        "body": "30W USB-C GaN\nFoldable prongs\nSingle port\nNo cable included"
+      },
+      {
+        "title": "What works",
+        "body": "Tiny and pocketable\nFoldable prongs\nCharges phones fast"
+      },
+      {
+        "title": "What does not",
+        "body": "Only one port\nNo cable in the box\nNot the most durable charger"
+      },
+      {
+        "title": "Who it is for",
+        "body": "Buy if: Phone and tablet travel kits\nSkip if: Laptop users or anyone charging two devices at once"
+      }
+    ],
+    "caption": "Anker Nano 30W Charger at $12.99. I broke down the good, the bad, and who should skip it. Would you buy it?\n\n#ad | Affiliate links in bio. I may earn a commission at no cost to you.\n\n#tech #gadgets #charger",
+    "images": [
+      "20261130-charger-nano30-a74f_1.png",
+      "20261130-charger-nano30-a74f_2.png",
+      "20261130-charger-nano30-a74f_3.png",
+      "20261130-charger-nano30-a74f_4.png",
+      "20261130-charger-nano30-a74f_5.png"
+    ],
+    "status": "draft",
+    "created_at": "2026-11-30T08:39:06",
+    "flags": [
+      "placeholder data: replace sample product / affiliate ID"
+    ],
+    "tg_msgs": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "notified": true
+  },
+  {
+    "id": "20261130-earbuds-a40-c591",
+    "product_id": "earbuds-a40",
+    "product_name": "Soundcore Space A40",
+    "price": "51.99",
+    "price_checked": "2026-11-30T08:40:00",
+    "affiliate_link": "https://www.amazon.com/dp/B0B1LVC5VZ?tag=REPLACE-20",
+    "slides": [
+      {
+        "title": "Soundcore Space A40",
+        "body": "Worth it or skip? Price checked at $51.99."
+      },
+      {
+        "title": "What you get",
+        "body": "Adaptive ANC\n50h playtime with case, 10h per charge\nWireless charging case\nBluetooth multipoint\nLDAC support"
+      },
+      {
+        "title": "What works",
+        "body": "Long battery life\nStrong noise cancelling and transparency\nGood call quality"
+      },
+      {
+        "title": "What does not",
+        "body": "Touch controls can be finicky\nNo wear sensors\nCan pop out of the ear (no stability fins)"
+      },
+      {
+        "title": "Who it is for",
+        "body": "Buy if: Commuters who want all-week battery\nSkip if: Runners who need a locked-in fit"
+      }
+    ],
+    "caption": "Soundcore Space A40 at $51.99. I broke down the good, the bad, and who should skip it. Would you buy it?\n\n#ad | Affiliate links in bio. I may earn a commission at no cost to you.\n\n#tech #gadgets #audio",
+    "images": [
+      "20261130-earbuds-a40-c591_1.png",
+      "20261130-earbuds-a40-c591_2.png",
+      "20261130-earbuds-a40-c591_3.png",
+      "20261130-earbuds-a40-c591_4.png",
+      "20261130-earbuds-a40-c591_5.png"
+    ],
+    "status": "draft",
+    "created_at": "2026-11-30T08:39:06",
+    "flags": [
+      "placeholder data: replace sample product / affiliate ID"
+    ],
+    "tg_msgs": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "notified": true
   }
 ]
