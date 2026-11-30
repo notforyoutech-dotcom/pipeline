@@ -2,6 +2,8 @@
 """Commands:
   python run.py ideas                 trending ideas (suggestions only)
   python run.py generate              nightly job: build drafts into the review queue
+  python run.py notify                send new drafts to Telegram
+  python run.py telegram-sync         apply your Telegram Approve/Deny replies
   python run.py review                your 10-minute review (approve / reject / skip)
   python run.py publish [--live]      post approved items (dry-run unless --live)
   python run.py linkinbio             rebuild the link-in-bio page
@@ -10,7 +12,7 @@ import sys
 import uuid
 from datetime import datetime, timedelta
 
-from bot import store, research, draft, render, checks, publish, linkinbio, affiliate
+from bot import store, research, draft, render, checks, publish, linkinbio, affiliate, notify, telegram_sync
 from bot.config import load_config, OUTPUT
 
 
@@ -89,6 +91,10 @@ def cmd_publish(cfg, live, limit=None):
             i["status"] = "published"
             i["published_at"] = datetime.now().isoformat(timespec="seconds")
             i["media_id"] = media_id
+            try:
+                notify.send_text(f"Posted: {i['product_name']}")
+            except Exception as e:
+                print(f"telegram notice failed: {e}")
     store.save(items)
     if live:
         print("rebuilt", linkinbio.build(cfg))
@@ -101,6 +107,10 @@ def main():
         print("\n".join(research.trending_ideas()) or "No feed reachable.")
     elif cmd == "generate":
         cmd_generate(cfg)
+    elif cmd == "notify":
+        notify.notify_drafts(cfg)
+    elif cmd == "telegram-sync":
+        telegram_sync.sync(cfg)
     elif cmd == "review":
         cmd_review(cfg)
     elif cmd == "publish":
