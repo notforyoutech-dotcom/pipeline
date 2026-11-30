@@ -29,4 +29,4 @@ instagram:
   # GitHub Pages serves docs/
   public_base_url: "https://notforyoutech-dotcom.github.io/pipeline/output"
 
-claude_model: "claude-sonnet-4-5"
+claude_model: "claude-sonnet-5-5"
