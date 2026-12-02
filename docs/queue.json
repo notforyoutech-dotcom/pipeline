@@ -414,5 +414,109 @@
       51
     ],
     "notified": true
+  },
+  {
+    "id": "20261202-earbuds-c510-d743",
+    "product_id": "earbuds-c510",
+    "product_name": "Sony WF-C510",
+    "price": "48.00",
+    "price_checked": "2026-11-30T08:40:00",
+    "affiliate_link": "https://www.amazon.com/dp/B0D9R45FMH?tag=REPLACE-20",
+    "slides": [
+      {
+        "title": "Sony WF-C510",
+        "body": "Worth it or skip? Price checked at $48.00."
+      },
+      {
+        "title": "What you get",
+        "body": "11h battery per charge\nBluetooth multipoint\nUSB-C case\nNo noise cancelling"
+      },
+      {
+        "title": "What works",
+        "body": "Solid, musical sound\nCompact and comfortable\nGood app support"
+      },
+      {
+        "title": "What does not",
+        "body": "No noise cancelling\nNo wireless charging\nBuild feels cheap\nAmbient mode is only okay"
+      },
+      {
+        "title": "Who it is for",
+        "body": "Buy if: People with smaller ears who want Sony sound cheap\nSkip if: Anyone who needs ANC for flights or open offices"
+      }
+    ],
+    "caption": "Sony WF-C510 at $48.00. I broke down the good, the bad, and who should skip it. Would you buy it?\n\n#ad | Affiliate links in bio. I may earn a commission at no cost to you.\n\n#tech #gadgets #audio",
+    "images": [
+      "20261202-earbuds-c510-d743_1.png",
+      "20261202-earbuds-c510-d743_2.png",
+      "20261202-earbuds-c510-d743_3.png",
+      "20261202-earbuds-c510-d743_4.png",
+      "20261202-earbuds-c510-d743_5.png"
+    ],
+    "status": "draft",
+    "created_at": "2026-12-02T07:12:12",
+    "flags": [
+      "placeholder data: replace sample product / affiliate ID"
+    ],
+    "tg_msgs": [
+      52,
+      53,
+      54,
+      55,
+      56,
+      57
+    ],
+    "notified": true
+  },
+  {
+    "id": "20261202-keyboard-c2pro-01dc",
+    "product_id": "keyboard-c2pro",
+    "product_name": "Keychron C2 Pro",
+    "price": "62.16",
+    "price_checked": "2026-11-30T08:40:00",
+    "affiliate_link": "https://www.amazon.com/dp/B09MN9P3NF?tag=REPLACE-20",
+    "slides": [
+      {
+        "title": "Keychron C2 Pro",
+        "body": "Worth it or skip? Price checked at $62.16."
+      },
+      {
+        "title": "What you get",
+        "body": "Full-size 100% layout\nQMK/VIA support\nHot-swappable\nPBT keycaps\n1000Hz polling\nWired"
+      },
+      {
+        "title": "What works",
+        "body": "Tom's Hardware pick for budget productivity\nHot-swap and QMK at this price\nPBT keycaps"
+      },
+      {
+        "title": "What does not",
+        "body": "Wired only\nFull-size layout takes desk space"
+      },
+      {
+        "title": "Who it is for",
+        "body": "Buy if: Typists and spreadsheet users on a budget\nSkip if: People who want wireless or a compact board"
+      }
+    ],
+    "caption": "Keychron C2 Pro at $62.16. I broke down the good, the bad, and who should skip it. Would you buy it?\n\n#ad | Affiliate links in bio. I may earn a commission at no cost to you.\n\n#tech #gadgets #desk",
+    "images": [
+      "20261202-keyboard-c2pro-01dc_1.png",
+      "20261202-keyboard-c2pro-01dc_2.png",
+      "20261202-keyboard-c2pro-01dc_3.png",
+      "20261202-keyboard-c2pro-01dc_4.png",
+      "20261202-keyboard-c2pro-01dc_5.png"
+    ],
+    "status": "draft",
+    "created_at": "2026-12-02T07:12:12",
+    "flags": [
+      "placeholder data: replace sample product / affiliate ID"
+    ],
+    "tg_msgs": [
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
+    ],
+    "notified": true
   }
 ]
