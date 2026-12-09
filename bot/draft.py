@@ -10,7 +10,10 @@ Rules:
 - Be honest about cons and who it is NOT for. That is the point of the account.
 - Plain words, short lines, active voice. No em dashes.
 - Return JSON only: {"hook": str, "slides": [{"title": str, "body": str}], "caption": str, "hashtags": [str]}
-- slides: 5 total. 1 hook, 2 what it is (specs), 3 pros, 4 cons, 5 who it is for / not for.
+- slides: 5 total. 1 hook, 2 specs, 3 pros, 4 cons, 5 verdict.
+- Slide 1 title is the hook. Lead with who it is NOT for ("Not for people who ...") using the not_for field. Body of slide 1: product name and price on two lines.
+- Slide 2-4 bodies: one short fact per line, max 5 lines, no filler.
+- Slide 5 body is exactly two lines: "Buy if: ..." then "Skip if: ...".
 - caption: 2-4 short lines ending with a question to the reader. Do NOT include the disclosure or hashtags; they are added later."""
 
 
@@ -18,17 +21,25 @@ def _split(s: str) -> list[str]:
     return [x.strip() for x in s.split(";") if x.strip()]
 
 
+def _lc(s: str) -> str:
+    """Lowercase the first letter unless the word looks like an acronym or proper noun."""
+    first = s.split(" ")[0]
+    return s if (len(first) > 1 and first[1:].isupper()) or first in {"iPhone", "Android", "Sony"} else s[:1].lower() + s[1:]
+
+
 def offline_draft(p: dict) -> dict:
+    not_for = p["not_for"].rstrip(".")
+    best_for = p["best_for"].rstrip(".")
     return {
-        "hook": f"{p['name']}: worth it or skip?",
+        "hook": f"Not for {_lc(not_for)}",
         "slides": [
-            {"title": p["name"], "body": f"Worth it or skip? Price checked at ${p['price']}."},
-            {"title": "What you get", "body": "\n".join(_split(p["specs"]))},
+            {"title": f"Not for {_lc(not_for)}.", "body": f"{p['name']}\n${p['price']} on Amazon"},
+            {"title": "The specs", "body": "\n".join(_split(p["specs"]))},
             {"title": "What works", "body": "\n".join(_split(p["pros"]))},
-            {"title": "What does not", "body": "\n".join(_split(p["cons"]))},
-            {"title": "Who it is for", "body": f"Buy if: {p['best_for']}\nSkip if: {p['not_for']}"},
+            {"title": "The catch", "body": "\n".join(_split(p["cons"]))},
+            {"title": "The verdict", "body": f"Buy if: {best_for}\nSkip if: {not_for}"},
         ],
-        "caption": f"{p['name']} at ${p['price']}. I broke down the good, the bad, and who should skip it. Would you buy it?",
+        "caption": f"{p['name']} is not for {_lc(not_for)}. It is for {_lc(best_for)}. Swipe for the specs, the wins, and the catch. Would you buy it?",
         "hashtags": ["#tech", "#gadgets", f"#{p['category'].replace('-', '')}"],
     }
 
@@ -47,7 +58,40 @@ def claude_draft(p: dict, model: str) -> dict:
     return json.loads(text)
 
 
+import re
+
+_HERO_PREF = {
+    "audio": ["h", "dB"],
+    "charger": ["W"],
+    "powerbank": ["W", "mAh"],
+    "desk": ["Hz", "h"],
+}
+_HERO_LABEL = {"h": "hours of battery", "W": "watts", "mAh": "mAh capacity", "dB": "dB noise cancelling", "Hz": "Hz polling", "%": "less click noise"}
+
+
+def product_meta(p: dict) -> dict:
+    """Visual hints taken only from the verified product row."""
+    cat = p["category"]
+    specs = _split(p["specs"])
+    hero = None
+    for unit in _HERO_PREF.get(cat, ["W", "h"]):
+        for s in specs:
+            m = re.search(r"(\d[\d,]*\.?\d*)\s?(mAh|W|h|dB|Hz|%)(?![A-Za-z])", s)
+            if m and m.group(2) == unit:
+                hero = {"value": m.group(1), "unit": unit, "label": _HERO_LABEL[unit]}
+                break
+        if hero:
+            break
+    return {"category": cat, "hero": hero, "variant": sum(map(ord, p["id"])) % 3}
+
+
 def make_draft(p: dict, cfg: dict) -> dict:
+    d = _make_draft(p, cfg)
+    d["meta"] = product_meta(p)
+    return d
+
+
+def _make_draft(p: dict, cfg: dict) -> dict:
     if os.environ.get("ANTHROPIC_API_KEY"):
         try:
             return claude_draft(p, cfg["claude_model"])
