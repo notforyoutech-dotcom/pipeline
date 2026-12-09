@@ -1260,5 +1260,111 @@
       147
     ],
     "notified": true
+  },
+  {
+    "id": "20261209-mouse-g305-7e02",
+    "product_id": "mouse-g305",
+    "product_name": "Logitech G305 Lightspeed",
+    "price": "26.99",
+    "price_checked": "2026-11-30T08:40:00",
+    "affiliate_link": "https://www.amazon.com/dp/B07CMS5Q6P?tag=REPLACE-20",
+    "slides": [
+      {
+        "title": "Not for anyone who wants a rechargeable or Bluetooth mouse.",
+        "body": "Logitech G305 Lightspeed\n$26.99 on Amazon"
+      },
+      {
+        "title": "The specs",
+        "body": "HERO 12K sensor\n250h on 1 AA battery\n1ms report rate\n2.4GHz wireless"
+      },
+      {
+        "title": "What works",
+        "body": "Reliable wireless connection\nLong battery life\nAdvanced sensor for the price"
+      },
+      {
+        "title": "The catch",
+        "body": "Needs an AA battery\nNo Bluetooth\nRTINGS says it is heavy and replaced by the G305 X"
+      },
+      {
+        "title": "The verdict",
+        "body": "Buy if: Budget wireless gaming and everyday work\nSkip if: Anyone who wants a rechargeable or Bluetooth mouse"
+      }
+    ],
+    "caption": "Logitech G305 Lightspeed is not for anyone who wants a rechargeable or Bluetooth mouse. It is for budget wireless gaming and everyday work. Swipe for the specs, the wins, and the catch. Would you buy it?\n\n#ad | Affiliate links in bio. I may earn a commission at no cost to you.\n\n#tech #gadgets #desk",
+    "images": [
+      "20261209-mouse-g305-7e02_1.png",
+      "20261209-mouse-g305-7e02_2.png",
+      "20261209-mouse-g305-7e02_3.png",
+      "20261209-mouse-g305-7e02_4.png",
+      "20261209-mouse-g305-7e02_5.png"
+    ],
+    "status": "draft",
+    "created_at": "2026-12-09T23:53:18",
+    "flags": [
+      "price is 231h old: re-verify",
+      "placeholder data: replace sample product / affiliate ID"
+    ],
+    "tg_msgs": [
+      148,
+      149,
+      150,
+      151,
+      152,
+      153
+    ],
+    "notified": true
+  },
+  {
+    "id": "20261209-powerbank-maggo10k-b902",
+    "product_id": "powerbank-maggo10k",
+    "product_name": "Anker MagGo Power Bank 10K",
+    "price": "62.99",
+    "price_checked": "2026-11-30T08:40:00",
+    "affiliate_link": "https://www.amazon.com/dp/B0D7DKJ75M?tag=REPLACE-20",
+    "slides": [
+      {
+        "title": "Not for Android users who need fast wired charging.",
+        "body": "Anker MagGo Power Bank 10K\n$62.99 on Amazon"
+      },
+      {
+        "title": "The specs",
+        "body": "10,000mAh\n15W Qi2 wireless\n30W USB-C\nKickstand"
+      },
+      {
+        "title": "What works",
+        "body": "Excellent efficiency\nFaster Qi2 wireless charging for iPhones\nHandy battery indicator"
+      },
+      {
+        "title": "The catch",
+        "body": "Pricey for its output power\nCan be picky with some devices"
+      },
+      {
+        "title": "The verdict",
+        "body": "Buy if: iPhone owners who want a magnetic pack with a stand\nSkip if: Android users who need fast wired charging"
+      }
+    ],
+    "caption": "Anker MagGo Power Bank 10K is not for Android users who need fast wired charging. It is for iPhone owners who want a magnetic pack with a stand. Swipe for the specs, the wins, and the catch. Would you buy it?\n\n#ad | Affiliate links in bio. I may earn a commission at no cost to you.\n\n#tech #gadgets #powerbank",
+    "images": [
+      "20261209-powerbank-maggo10k-b902_1.png",
+      "20261209-powerbank-maggo10k-b902_2.png",
+      "20261209-powerbank-maggo10k-b902_3.png",
+      "20261209-powerbank-maggo10k-b902_4.png",
+      "20261209-powerbank-maggo10k-b902_5.png"
+    ],
+    "status": "draft",
+    "created_at": "2026-12-09T23:53:19",
+    "flags": [
+      "price is 231h old: re-verify",
+      "placeholder data: replace sample product / affiliate ID"
+    ],
+    "tg_msgs": [
+      154,
+      155,
+      156,
+      157,
+      158,
+      159
+    ],
+    "notified": true
   }
 ]
