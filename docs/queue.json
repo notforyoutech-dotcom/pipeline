@@ -1154,5 +1154,111 @@
       135
     ],
     "notified": true
+  },
+  {
+    "id": "20261209-earbuds-cmf2-5e9a",
+    "product_id": "earbuds-cmf2",
+    "product_name": "CMF Buds 2",
+    "price": "24.99",
+    "price_checked": "2026-11-30T08:40:00",
+    "affiliate_link": "https://www.amazon.com/dp/B0DXP6TSJ7?tag=REPLACE-20",
+    "slides": [
+      {
+        "title": "CMF Buds 2",
+        "body": "Worth it or skip? Price checked at $24.99."
+      },
+      {
+        "title": "What you get",
+        "body": "48dB hybrid ANC\n55h playtime ANC off, 32h ANC on\nBluetooth 5.4\nIn-ear detection"
+      },
+      {
+        "title": "What works",
+        "body": "Very low price\nLong battery life\nComfortable fit\nGood sound for the money"
+      },
+      {
+        "title": "What does not",
+        "body": "Mic noise reduction struggles outdoors\nNo hi-res codecs (no LDAC or aptX)\nANC has some issues"
+      },
+      {
+        "title": "Who it is for",
+        "body": "Buy if: Anyone who wants ANC under $30\nSkip if: Calls outdoors or hi-res listening"
+      }
+    ],
+    "caption": "CMF Buds 2 at $24.99. I broke down the good, the bad, and who should skip it. Would you buy it?\n\n#ad | Affiliate links in bio. I may earn a commission at no cost to you.\n\n#tech #gadgets #audio",
+    "images": [
+      "20261209-earbuds-cmf2-5e9a_1.png",
+      "20261209-earbuds-cmf2-5e9a_2.png",
+      "20261209-earbuds-cmf2-5e9a_3.png",
+      "20261209-earbuds-cmf2-5e9a_4.png",
+      "20261209-earbuds-cmf2-5e9a_5.png"
+    ],
+    "status": "draft",
+    "created_at": "2026-12-09T06:39:38",
+    "flags": [
+      "price is 213h old: re-verify",
+      "placeholder data: replace sample product / affiliate ID"
+    ],
+    "tg_msgs": [
+      136,
+      137,
+      138,
+      139,
+      140,
+      141
+    ],
+    "notified": true
+  },
+  {
+    "id": "20261209-keyboard-v5max-b9cb",
+    "product_id": "keyboard-v5max",
+    "product_name": "Keychron V5 Max",
+    "price": "89.24",
+    "price_checked": "2026-11-30T08:40:00",
+    "affiliate_link": "https://www.amazon.com/dp/B0CR165Y3J?tag=REPLACE-20",
+    "slides": [
+      {
+        "title": "Keychron V5 Max",
+        "body": "Worth it or skip? Price checked at $89.24."
+      },
+      {
+        "title": "What you get",
+        "body": "96% layout with number pad\n2.4GHz and Bluetooth 5.1\nQMK\nHot-swappable\nGasket mount"
+      },
+      {
+        "title": "What works",
+        "body": "Premium build feel\nWireless with a compact 96% layout\nQuiet, clean sound"
+      },
+      {
+        "title": "What does not",
+        "body": "Plastic case\nNot a standout for accuracy\nCosts more than most budget boards"
+      },
+      {
+        "title": "Who it is for",
+        "body": "Buy if: Wireless typists who still want a number pad\nSkip if: Anyone who wants the cheapest mechanical board"
+      }
+    ],
+    "caption": "Keychron V5 Max at $89.24. I broke down the good, the bad, and who should skip it. Would you buy it?\n\n#ad | Affiliate links in bio. I may earn a commission at no cost to you.\n\n#tech #gadgets #desk",
+    "images": [
+      "20261209-keyboard-v5max-b9cb_1.png",
+      "20261209-keyboard-v5max-b9cb_2.png",
+      "20261209-keyboard-v5max-b9cb_3.png",
+      "20261209-keyboard-v5max-b9cb_4.png",
+      "20261209-keyboard-v5max-b9cb_5.png"
+    ],
+    "status": "draft",
+    "created_at": "2026-12-09T06:39:38",
+    "flags": [
+      "price is 213h old: re-verify",
+      "placeholder data: replace sample product / affiliate ID"
+    ],
+    "tg_msgs": [
+      142,
+      143,
+      144,
+      145,
+      146,
+      147
+    ],
+    "notified": true
   }
 ]
