@@ -80,7 +80,7 @@ def cmd_generate(cfg):
     items = store.load()
     if not _should_generate(cfg, items):
         return
-    fmt = _ROTATION[len(items) % len(_ROTATION)]
+    fmt = os.environ.get("FORCE_FORMAT") or _ROTATION[len(items) % len(_ROTATION)]
     tomorrow = (datetime.now(ZoneInfo(cfg["timezone"])) + timedelta(days=1)).date().isoformat()
     for p in research.pick_products(1):
         d = draft.make_draft(p, cfg)
