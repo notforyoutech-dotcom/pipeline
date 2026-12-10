@@ -45,3 +45,52 @@ def publish_carousel(item: dict, cfg: dict, dry_run: bool = True) -> str:
         time.sleep(5)
 
     return _post(f"{api}/media_publish", {"creation_id": container, "access_token": token})["id"]
+
+
+def _wait_ready(container, token, ver, tries=24):
+    for _ in range(tries):
+        s = requests.get(f"https://graph.facebook.com/{ver}/{container}",
+                         params={"fields": "status_code", "access_token": token}, timeout=30).json()
+        if s.get("status_code") == "FINISHED":
+            return
+        if s.get("status_code") == "ERROR":
+            raise RuntimeError(f"Instagram could not process the media: {s}")
+        time.sleep(5)
+
+
+def publish_single(item: dict, cfg: dict, dry_run: bool = True) -> str:
+    base = cfg["instagram"]["public_base_url"].rstrip("/")
+    ver = cfg["instagram"]["api_version"]
+    url = f"{base}/{item['id']}/{item['images'][0]}"
+    if dry_run:
+        print(f"[dry-run] would publish single image {item['id']}\n[dry-run] caption:\n{item['caption']}\n")
+        return "dry-run"
+    uid, token = os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"]
+    api = f"https://graph.facebook.com/{ver}/{uid}"
+    container = _post(f"{api}/media", {"image_url": url, "caption": item["caption"], "access_token": token})["id"]
+    _wait_ready(container, token, ver)
+    return _post(f"{api}/media_publish", {"creation_id": container, "access_token": token})["id"]
+
+
+def publish_reel(item: dict, cfg: dict, dry_run: bool = True) -> str:
+    base = cfg["instagram"]["public_base_url"].rstrip("/")
+    ver = cfg["instagram"]["api_version"]
+    url = f"{base}/{item['id']}/{item['video']}"
+    if dry_run:
+        print(f"[dry-run] would publish reel {item['id']} from {url}\n[dry-run] caption:\n{item['caption']}\n")
+        return "dry-run"
+    uid, token = os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"]
+    api = f"https://graph.facebook.com/{ver}/{uid}"
+    container = _post(f"{api}/media", {"media_type": "REELS", "video_url": url, "caption": item["caption"],
+                                       "share_to_feed": "true", "access_token": token})["id"]
+    _wait_ready(container, token, ver, tries=60)
+    return _post(f"{api}/media_publish", {"creation_id": container, "access_token": token})["id"]
+
+
+def publish_item(item: dict, cfg: dict, dry_run: bool = True) -> str:
+    fmt = item.get("format", "carousel")
+    if fmt == "reel" and item.get("video"):
+        return publish_reel(item, cfg, dry_run)
+    if fmt == "single":
+        return publish_single(item, cfg, dry_run)
+    return publish_carousel(item, cfg, dry_run)
