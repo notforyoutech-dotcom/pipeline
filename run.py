@@ -8,21 +8,79 @@
   python run.py publish [--live]      post approved items (dry-run unless --live)
   python run.py linkinbio             rebuild the link-in-bio page
 """
+import os
+import re
 import sys
 import uuid
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
-from bot import store, research, draft, render, checks, publish, linkinbio, affiliate, notify, telegram_sync
+from bot import store, research, draft, render, checks, publish, linkinbio, affiliate, notify, telegram_sync, formats
 from bot.config import load_config, OUTPUT
+
+_ROTATION = formats._ROTATION
+
+
+def _adapt_caption(caption: str, fmt: str) -> str:
+    """Draft captions say 'swipe'. Fix that for formats that cannot be swiped."""
+    if fmt == "reel":
+        return caption.replace("Swipe for", "Watch for")
+    if fmt == "single":
+        parts = re.split(r"(?<=[.!?])\s+", caption)
+        return " ".join(x for x in parts if not x.lower().startswith("swipe"))
+    return caption
+
+
+def _should_generate(cfg, items) -> bool:
+    """Scheduled runs only draft for tomorrow's post day, once. Manual runs always draft."""
+    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" or "--force" in sys.argv:
+        return True
+    days = cfg.get("preferred_days")
+    if not days:
+        return True
+    now = datetime.now(ZoneInfo(cfg["timezone"]))
+    if (now + timedelta(days=1)).weekday() not in days:
+        print(f"no post day tomorrow ({(now + timedelta(days=1)).strftime('%A')}); nothing to draft")
+        return False
+    tomorrow = (now + timedelta(days=1)).date().isoformat()
+    if any(i.get("for_date") == tomorrow for i in items):
+        print(f"already drafted for {tomorrow}")
+        return False
+    return True
+
+
+def _render_item(d, item_id, p, cfg, fmt):
+    """Returns (images, video). Reels fall back to a carousel if rendering fails."""
+    out = OUTPUT / item_id
+    brand = cfg["brand_name"]
+    if fmt == "single":
+        return formats.render_single(d, item_id, brand, out), None, "single"
+    if fmt == "reel":
+        try:
+            from bot import reel
+            use_voice = cfg.get("reel_voice") and (OUTPUT.parent.parent / "assets" / "voice" / "en_US-lessac-medium.onnx").exists()
+            fn = reel.render_reel_vo if use_voice else reel.render_reel_motion
+            video = fn(d, item_id, brand, out)
+            for f in out.glob(f"{item_id}_*"):      # keep the mp4 and the poster frame only
+                if f.name not in (video, f"{item_id}_m0_0.png"):
+                    f.unlink()
+            return [f"{item_id}_m0_0.png"], video, "reel"
+        except Exception as e:
+            print(f"  reel render failed ({e}); using carousel instead")
+    return render.render_carousel(d, item_id, brand, out), None, "carousel"
 
 
 def cmd_generate(cfg):
-    picks = research.pick_products(cfg["posts_per_day"])
     items = store.load()
-    for p in picks:
+    if not _should_generate(cfg, items):
+        return
+    fmt = _ROTATION[len(items) % len(_ROTATION)]
+    tomorrow = (datetime.now(ZoneInfo(cfg["timezone"])) + timedelta(days=1)).date().isoformat()
+    for p in research.pick_products(1):
         d = draft.make_draft(p, cfg)
+        d["caption"] = _adapt_caption(d["caption"], fmt)
         item_id = datetime.now().strftime("%Y%m%d") + "-" + p["id"] + "-" + uuid.uuid4().hex[:4]
-        images = render.render_carousel(d, item_id, cfg["brand_name"], OUTPUT / item_id)
+        images, video, fmt_used = _render_item(d, item_id, p, cfg, fmt)
         item = {
             "id": item_id,
             "product_id": p["id"],
@@ -33,12 +91,16 @@ def cmd_generate(cfg):
             "slides": d["slides"],
             "caption": draft.final_caption(d, cfg),
             "images": images,
+            "format": fmt_used,
+            "for_date": tomorrow,
             "status": "draft",
             "created_at": datetime.now().isoformat(timespec="seconds"),
         }
+        if video:
+            item["video"] = video
         item["flags"] = checks.run_checks(item, cfg)
         items.append(item)
-        print(f"drafted {item_id}  flags={item['flags'] or 'none'}")
+        print(f"drafted {item_id} ({fmt_used})  flags={item['flags'] or 'none'}")
     store.save(items)
 
 
@@ -86,7 +148,7 @@ def cmd_publish(cfg, live, limit=None):
         if live and checks.run_checks(i, cfg):
             print(f"skip {i['id']}: failed re-check {checks.run_checks(i, cfg)}")
             continue
-        media_id = publish.publish_carousel(i, cfg, dry_run=not live)
+        media_id = publish.publish_item(i, cfg, dry_run=not live)
         if live:
             i["status"] = "published"
             i["published_at"] = datetime.now().isoformat(timespec="seconds")
