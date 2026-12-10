@@ -27,7 +27,7 @@ def available() -> bool:
 
 def synth_eleven(text: str, out: Path) -> float:
     import requests
-    vid = os.environ.get("ELEVENLABS_VOICE_ID") or "TX3LPaxmHKxFdv7VOQHJ"
+    vid = os.environ.get("ELEVENLABS_VOICE_ID") or "nPczCjzI2devNBz1zQrb"
     r = requests.post(
         f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=pcm_22050",
         headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json"},
