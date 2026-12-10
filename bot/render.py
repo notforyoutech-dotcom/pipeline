@@ -61,8 +61,25 @@ def _wrap(draw, text, font, max_w):
     return lines
 
 
-def _mark(d, x, y, size=84):
-    """Small NFY emblem: ring, wordmark, blue slash."""
+_LOGO = None
+
+
+def _logo():
+    global _LOGO
+    if _LOGO is None:
+        try:
+            _LOGO = Image.open(Path(__file__).resolve().parent.parent / "assets" / "logo.png").convert("RGBA")
+        except OSError:
+            _LOGO = False
+    return _LOGO
+
+
+def _mark(d, x, y, size=108):
+    """The NFY logo (assets/logo.png). Falls back to a simple drawn mark if the file is missing."""
+    logo, base = _logo(), getattr(d, "_image", None)
+    if logo and base is not None:
+        base.paste(logo.resize((int(size), int(size)), Image.LANCZOS), (int(x), int(y)), logo.resize((int(size), int(size)), Image.LANCZOS))
+        return
     d.ellipse([x, y, x + size, y + size], outline=COLORS["accent"], width=max(3, size // 22))
     f = _font(FONT_BOLD, int(size * 0.30))
     t = "NFY"
@@ -84,8 +101,8 @@ def _bullet(d, kind, x, y, r=17):
 
 
 def _chrome(d, idx, total, brand):
-    _mark(d, PAD, 70)
-    d.text((PAD + 108, 92), brand.upper(), font=_font(FONT_BOLD, 30), fill=COLORS["fg"])
+    _mark(d, PAD, 58)
+    d.text((PAD + 132, 92), brand.upper(), font=_font(FONT_BOLD, 30), fill=COLORS["fg"])
     if not REEL:
         d.text((W - PAD - 90, 92), f"{idx + 1}/{total}", font=_font(FONT_REG, 30), fill=COLORS["muted"])
     # progress bar
