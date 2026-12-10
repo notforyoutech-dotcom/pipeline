@@ -1413,5 +1413,60 @@
       161
     ],
     "notified": true
+  },
+  {
+    "id": "20261210-powerbank-prime26k-fbf6",
+    "product_id": "powerbank-prime26k",
+    "product_name": "Anker Prime Power Bank 26K 300W",
+    "price": "159.99",
+    "price_checked": "2026-11-30T08:40:00",
+    "affiliate_link": "https://www.amazon.com/dp/B0F66LNB8D?tag=REPLACE-20",
+    "slides": [
+      {
+        "title": "Not for anyone who only tops up a phone.",
+        "body": "Anker Prime Power Bank 26K 300W\n$159.99 on Amazon"
+      },
+      {
+        "title": "The specs",
+        "body": "26,250mAh\n300W total output\n140W max per USB-C port\n250W dual-port recharge\n2 USB-C plus 1 USB-A"
+      },
+      {
+        "title": "What works",
+        "body": "Incredible charging speeds\nCan run two laptops at once\nSmart display and app"
+      },
+      {
+        "title": "The catch",
+        "body": "Overkill for most people\nHeavy at about 580g\nExpensive"
+      },
+      {
+        "title": "The verdict",
+        "body": "Buy if: Travelers charging a laptop, phone and camera\nSkip if: Anyone who only tops up a phone"
+      }
+    ],
+    "caption": "Anker Prime Power Bank 26K 300W is not for anyone who only tops up a phone. It is for travelers charging a laptop, phone and camera. Swipe for the specs, the wins, and the catch. Would you buy it?\n\n#ad | Affiliate links in bio. I may earn a commission at no cost to you.\n\n#tech #gadgets #powerbank",
+    "images": [
+      "20261210-powerbank-prime26k-fbf6_1.png",
+      "20261210-powerbank-prime26k-fbf6_2.png",
+      "20261210-powerbank-prime26k-fbf6_3.png",
+      "20261210-powerbank-prime26k-fbf6_4.png",
+      "20261210-powerbank-prime26k-fbf6_5.png"
+    ],
+    "format": "carousel",
+    "for_date": "2026-12-10",
+    "status": "draft",
+    "created_at": "2026-12-10T00:52:32",
+    "flags": [
+      "price is 232h old: re-verify",
+      "placeholder data: replace sample product / affiliate ID"
+    ],
+    "tg_msgs": [
+      162,
+      163,
+      164,
+      165,
+      166,
+      167
+    ],
+    "notified": true
   }
 ]
