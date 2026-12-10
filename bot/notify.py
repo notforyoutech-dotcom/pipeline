@@ -52,20 +52,30 @@ def notify_drafts(cfg: dict) -> int:
         if i["status"] != "draft" or i.get("notified"):
             continue
         files, media = {}, []
-        for n, name in enumerate(i["images"][:10]):
-            files[f"f{n}"] = open(OUTPUT / i["id"] / name, "rb")
-            media.append({"type": "photo", "media": f"attach://f{n}"})
         ids = []
-        try:
-            res = _call(token, "sendMediaGroup", {"chat_id": chat, "media": json.dumps(media)}, files)
-            ids = [m["message_id"] for m in res.get("result", [])]
-        finally:
-            for f in files.values():
-                f.close()
+        if i.get("video"):
+            with open(OUTPUT / i["id"] / i["video"], "rb") as vf:
+                res = _call(token, "sendVideo", {"chat_id": chat, "supports_streaming": "true", "width": 1080, "height": 1920},
+                            {"video": vf})
+            ids = [res.get("result", {}).get("message_id")]
+        else:
+            for n, name in enumerate(i["images"][:10]):
+                files[f"f{n}"] = open(OUTPUT / i["id"] / name, "rb")
+                media.append({"type": "photo", "media": f"attach://f{n}"})
+            try:
+                if len(media) == 1:  # sendMediaGroup needs 2 to 10 items
+                    res = _call(token, "sendPhoto", {"chat_id": chat}, {"photo": files["f0"]})
+                    ids = [res.get("result", {}).get("message_id")]
+                else:
+                    res = _call(token, "sendMediaGroup", {"chat_id": chat, "media": json.dumps(media)}, files)
+                    ids = [m["message_id"] for m in res.get("result", [])]
+            finally:
+                for f in files.values():
+                    f.close()
 
         flags = i.get("flags") or []
         status = "Needs fixes: " + "; ".join(flags) if flags else "All automatic checks passed"
-        text = (f"{i['product_name']}  ${i['price']}\n\n{i['caption']}\n\n{status}"
+        text = (f"[{i.get('format', 'carousel')}] {i['product_name']}  ${i['price']}\n\n{i['caption']}\n\n{status}"
                 "\n\nReply Approve or Deny to this message.")
         mid = send_text(text, cfg, with_button=True)
         i["tg_msgs"] = [m for m in ids + [mid] if m and m > 0]
