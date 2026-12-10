@@ -1715,5 +1715,52 @@
       181
     ],
     "notified": true
+  },
+  {
+    "id": "20261210-earbuds-c510-38f0",
+    "product_id": "earbuds-c510",
+    "product_name": "Sony WF-C510",
+    "price": "48.00",
+    "price_checked": "2026-11-30T08:40:00",
+    "affiliate_link": "https://www.amazon.com/dp/B0D9R45FMH?tag=REPLACE-20",
+    "slides": [
+      {
+        "title": "Not for anyone who needs ANC for flights or open offices.",
+        "body": "Sony WF-C510"
+      },
+      {
+        "title": "The specs",
+        "body": "11h battery per charge\nBluetooth multipoint\nUSB-C case\nNo noise cancelling"
+      },
+      {
+        "title": "What works",
+        "body": "Solid, musical sound\nCompact and comfortable\nGood app support"
+      },
+      {
+        "title": "The catch",
+        "body": "No noise cancelling\nNo wireless charging\nBuild feels cheap\nAmbient mode is only okay"
+      },
+      {
+        "title": "The verdict",
+        "body": "Buy if: People with smaller ears who want Sony sound cheap\nSkip if: Anyone who needs ANC for flights or open offices"
+      }
+    ],
+    "caption": "Sony WF-C510 is not for anyone who needs ANC for flights or open offices. It is for people with smaller ears who want Sony sound cheap. Would you buy it?\n\n#ad | Affiliate links in bio. I may earn a commission at no cost to you.\n\n#tech #gadgets #audio",
+    "images": [
+      "20261210-earbuds-c510-38f0_1.png"
+    ],
+    "format": "single",
+    "for_date": "2026-12-10",
+    "status": "draft",
+    "created_at": "2026-12-10T01:30:54",
+    "flags": [
+      "price is 232h old: re-verify",
+      "placeholder data: replace sample product / affiliate ID"
+    ],
+    "tg_msgs": [
+      182,
+      183
+    ],
+    "notified": true
   }
 ]
