@@ -141,6 +141,8 @@ def _narration(slide, idx, total, k, bodies):
         t = slide["title"].rstrip(".")
         name, _, price = slide["body"].partition("\n")
         price = price.replace(" on Amazon", "")
+        if not price.strip():
+            return f"{t}. {name}."
         return f"{t}. {name}, {price} on Amazon."
     if idx == total - 1:
         return lines[min(k, len(lines) - 1)]
