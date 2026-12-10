@@ -9,8 +9,8 @@ from bot.render import COLORS, ACCENTS, W, H, PAD, _font, _wrap, _mark, _icon, _
 
 
 def _head(d, brand, right=""):
-    _mark(d, PAD, 70)
-    d.text((PAD + 108, 92), brand.upper(), font=_font(FONT_BOLD, 30), fill=COLORS["fg"])
+    _mark(d, PAD, 58)
+    d.text((PAD + 132, 92), brand.upper(), font=_font(FONT_BOLD, 30), fill=COLORS["fg"])
     if right:
         d.text((W - PAD - 330, 92), right, font=_font(FONT_REG, 28), fill=COLORS["muted"])
 
