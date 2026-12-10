@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "0 5 * * *"      # 9pm Pacific (winter). Drafts are ready for your morning review.
   workflow_dispatch:
+    inputs:
+      format:
+        description: reel, carousel or single (blank = weekly rotation)
+        required: false
+        default: ""
 concurrency: queue
 permissions:
   contents: write
@@ -20,6 +25,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          FORCE_FORMAT: ${{ github.event.inputs.format }}
       - run: python run.py notify
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
