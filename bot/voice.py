@@ -1,4 +1,5 @@
-"""Free offline narration with Piper (en_US lessac). Swap in ElevenLabs later by replacing synth()."""
+"""Narration: ElevenLabs when ELEVENLABS_API_KEY is set, else offline Piper (en_US lessac)."""
+import os
 import re
 import wave
 from pathlib import Path
@@ -20,9 +21,37 @@ def clean(text: str) -> str:
     return text.replace("\n", ". ").replace(" - ", ", ")
 
 
+def available() -> bool:
+    return bool(os.environ.get("ELEVENLABS_API_KEY")) or MODEL.exists()
+
+
+def synth_eleven(text: str, out: Path) -> float:
+    import requests
+    vid = os.environ.get("ELEVENLABS_VOICE_ID") or "fIZCvZKbNUrjUjDHiI4U"
+    r = requests.post(
+        f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=pcm_22050",
+        headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json"},
+        json={"text": clean(text), "model_id": os.environ.get("ELEVENLABS_MODEL") or "eleven_flash_v2_5",
+              "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "speed": 1.05}},
+        timeout=60)
+    r.raise_for_status()
+    pcm = r.content
+    with wave.open(str(out), "wb") as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(22050)
+        wf.writeframes(pcm)
+    return len(pcm) / 2 / 22050
+
+
 def synth(text: str, out: Path) -> float:
     """Write a wav for text, return its length in seconds."""
     global _voice
+    if os.environ.get("ELEVENLABS_API_KEY"):
+        try:
+            return synth_eleven(text, out)
+        except Exception as e:
+            print("elevenlabs failed, falling back:", e)
+            if not MODEL.exists():
+                raise
     from piper import PiperVoice
     if _voice is None:
         _voice = PiperVoice.load(str(MODEL))
