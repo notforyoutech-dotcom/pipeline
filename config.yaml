@@ -5,7 +5,7 @@ post_times_local: ["18:00"]
 # Weekly plan: drafts are made the evening before each of these days (Mon=0 ... Sun=6).
 # Formats rotate: carousel, reel, single, carousel, reel, single, carousel.
 preferred_days: [0, 2, 5]
-reel_voice: false   # true once the voice model is available to the cloud job
+reel_voice: true    # ElevenLabs when ELEVENLABS_API_KEY secret exists, else silent reels
 timezone: "America/Los_Angeles"
 
 # Affiliate programs. Add your real IDs after you are approved.
