@@ -82,8 +82,16 @@ def cmd_generate(cfg):
         return
     fmt = os.environ.get("FORCE_FORMAT") or _ROTATION[len(items) % len(_ROTATION)]
     tomorrow = (datetime.now(ZoneInfo(cfg["timezone"])) + timedelta(days=1)).date().isoformat()
-    for p in research.pick_products(1):
+    only = os.environ.get("FORCE_PRODUCT")
+    picks = [q for q in research.load_products() if q["id"] == only] if only else research.pick_products(1)
+    for p in picks:
         d = draft.make_draft(p, cfg)
+        try:
+            age_h = (datetime.now() - datetime.fromisoformat(p["price_checked"])).total_seconds() / 3600
+        except Exception:
+            age_h = 1e9
+        if age_h > cfg["rules"]["max_price_age_hours"]:   # never show a stale price
+            d["slides"][0]["body"] = d["slides"][0]["body"].split("\n")[0]
         d["caption"] = _adapt_caption(d["caption"], fmt)
         item_id = datetime.now().strftime("%Y%m%d") + "-" + p["id"] + "-" + uuid.uuid4().hex[:4]
         images, video, fmt_used = _render_item(d, item_id, p, cfg, fmt)
