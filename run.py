@@ -15,7 +15,7 @@ import uuid
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from bot import store, research, draft, render, checks, publish, linkinbio, affiliate, notify, telegram_sync, formats
+from bot import store, research, draft, render, checks, publish, linkinbio, affiliate, notify, telegram_sync, formats, voice
 from bot.config import load_config, OUTPUT
 
 _ROTATION = formats._ROTATION
@@ -58,9 +58,15 @@ def _render_item(d, item_id, p, cfg, fmt):
     if fmt == "reel":
         try:
             from bot import reel
-            use_voice = cfg.get("reel_voice") and (OUTPUT.parent.parent / "assets" / "voice" / "en_US-lessac-medium.onnx").exists()
+            use_voice = cfg.get("reel_voice") and voice.available()
             fn = reel.render_reel_vo if use_voice else reel.render_reel_motion
-            video = fn(d, item_id, brand, out)
+            try:
+                video = fn(d, item_id, brand, out)
+            except Exception as e:
+                if not use_voice:
+                    raise
+                print(f"  narration failed ({e}); silent reel instead")
+                video = reel.render_reel_motion(d, item_id, brand, out)
             for f in out.glob(f"{item_id}_*"):      # keep the mp4 and the poster frame only
                 if f.name not in (video, f"{item_id}_m0_0.png"):
                     f.unlink()
