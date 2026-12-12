@@ -1919,5 +1919,52 @@
       199
     ],
     "notified": true
+  },
+  {
+    "id": "20261212-charger-ugreen100-669a",
+    "product_id": "charger-ugreen100",
+    "product_name": "UGREEN Nexode 100W 5-Port GaN Charger",
+    "price": "39.99",
+    "price_checked": "2026-11-30T08:40:00",
+    "affiliate_link": "https://www.amazon.com/dp/B0CYZHY7BX?tag=REPLACE-20",
+    "slides": [
+      {
+        "title": "Not for people who want a tiny single-device charger.",
+        "body": "UGREEN Nexode 100W 5-Port GaN Charger"
+      },
+      {
+        "title": "The specs",
+        "body": "100W max from a single USB-C port\n4x USB-C plus 1x USB-A\nGaN"
+      },
+      {
+        "title": "What works",
+        "body": "Five ports in one brick\nCan charge a laptop at up to 100W"
+      },
+      {
+        "title": "The catch",
+        "body": "Rated 4.1 out of 5 on Amazon, lower than the other picks here\nVerify multi-port power split before posting"
+      },
+      {
+        "title": "The verdict",
+        "body": "Buy if: Desk or travel setups with laptop plus phone plus tablet\nSkip if: People who want a tiny single-device charger"
+      }
+    ],
+    "caption": "UGREEN Nexode 100W 5-Port GaN Charger is not for people who want a tiny single-device charger. It is for desk or travel setups with laptop plus phone plus tablet. Would you buy it?\n\n#ad | Affiliate links in bio. I may earn a commission at no cost to you.\n\n#tech #gadgets #charger",
+    "images": [
+      "20261212-charger-ugreen100-669a_1.png"
+    ],
+    "format": "single",
+    "for_date": "2026-12-12",
+    "status": "draft",
+    "created_at": "2026-12-12T06:26:55",
+    "flags": [
+      "price is 285h old: re-verify",
+      "placeholder data: replace sample product / affiliate ID"
+    ],
+    "tg_msgs": [
+      202,
+      203
+    ],
+    "notified": true
   }
 ]
